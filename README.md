@@ -2,7 +2,7 @@
 
 ## Project Description
 
-This is a basic Node.js backend server built using Express as part of the PlaceMux Phase 1 Industry Immersion.
+This is a basic Node.js backend server built using Express.
 
 ## Technologies Used
 
