@@ -1,5 +1,3 @@
-# PlaceMux Task 1
-
 ## Project Description
 
 This is a basic Node.js backend server built using Express.
