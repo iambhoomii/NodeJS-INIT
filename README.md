@@ -1,34 +1,40 @@
-## Project Description
+# Mock User API
 
-This is a basic Node.js backend server built using Express.
+## Overview
 
-## Technologies Used
-
-* Node.js
-* Express
-* dotenv
-* nodemon
+A mock REST API built with Express.js for frontend integration before implementing real backend logic.
 
 ## Installation
 
-1. Clone or download the project.
-2. Install dependencies:
+```bash
+npm install
+npm run dev
+```
 
-   ```
-   npm install
-   ```
-3. Start the development server:
+## Base URL
 
-   ```
-   npm run dev
-   ```
+`http://localhost:3000/api/users`
 
-## API Endpoints
+## Endpoints
 
-* **GET /health**
+* GET `/api/users` - Get all users
+* GET `/api/users/:id` - Get a user by ID
+* POST `/api/users` - Create a mock user
+* PUT `/api/users/:id` - Update a mock user
+* DELETE `/api/users/:id` - Delete a mock user
 
-  * Returns the server health status.
+## Response Format
 
-* **GET /sample**
+All API responses use a consistent structure with:
 
-  * Returns a sample response.
+* `success`
+* `message`
+* `data`
+
+## Frontend Integration
+
+Frontend developers can use the documented endpoints and response formats while the backend uses mock data.
+
+## Future Enhancement
+
+Mock responses can be replaced with a real database and business logic without changing the API contract.

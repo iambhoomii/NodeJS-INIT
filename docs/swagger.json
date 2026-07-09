@@ -1,0 +1,28 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "PlaceMux Mock User API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/users": {
+      "get": {
+        "summary": "Get all users"
+      },
+      "post": {
+        "summary": "Create a user"
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "Get a user by ID"
+      },
+      "put": {
+        "summary": "Update a user"
+      },
+      "delete": {
+        "summary": "Delete a user"
+      }
+    }
+  }
+}
