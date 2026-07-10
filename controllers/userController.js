@@ -1,20 +1,9 @@
-// Mock data for development.
-// TODO: Replace this mock data with database queries using the service layer.
-const users = [
-    {
-        id: 1,
-        name: "John Doe",
-        email: "john@example.com"
-    },
-    {
-        id: 2,
-        name: "Jane Smith",
-        email: "jane@example.com"
-    }
-];
+const userService = require("../services/userService");
 
 // GET all users
 exports.getAllUsers = (req, res) => {
+    const users = userService.getAllUsers(req.query);
+
     res.status(200).json({
         success: true,
         message: "Users fetched successfully",
@@ -24,12 +13,13 @@ exports.getAllUsers = (req, res) => {
 
 // GET user by ID
 exports.getUserById = (req, res) => {
-    const user = users.find(u => u.id == req.params.id);
+    const user = userService.getUserById(req.params.id);
 
     if (!user) {
         return res.status(404).json({
             success: false,
-            message: "User not found"
+            message: "User not found",
+            data: null
         });
     }
 
@@ -42,41 +32,53 @@ exports.getUserById = (req, res) => {
 
 // POST user
 exports.createUser = (req, res) => {
-    const newUser = {
-        id: users.length + 1,
-        name: req.body.name,
-        email: req.body.email
-    };
+    const { name, email } = req.body;
+
+    if (!name || !email) {
+        return res.status(400).json({
+            success: false,
+            message: "Name and email are required.",
+            data: null
+        });
+    }
+
+    const user = userService.createUser(req.body);
 
     res.status(201).json({
         success: true,
         message: "User created successfully",
-        data: newUser
+        data: user
     });
 };
 
 // PUT user
 exports.updateUser = (req, res) => {
-    const updatedUser = {
-        id: Number(req.params.id),
-        name: req.body.name,
-        email: req.body.email
-    };
+    const { name, email } = req.body;
+
+    if (!name || !email) {
+        return res.status(400).json({
+            success: false,
+            message: "Name and email are required.",
+            data: null
+        });
+    }
+
+    const user = userService.updateUser(req.params.id, req.body);
 
     res.status(200).json({
         success: true,
         message: "User updated successfully",
-        data: updatedUser
+        data: user
     });
 };
 
 // DELETE user
 exports.deleteUser = (req, res) => {
+    const user = userService.deleteUser(req.params.id);
+
     res.status(200).json({
         success: true,
         message: "User deleted successfully",
-        data: {
-            id: Number(req.params.id)
-        }
+        data: user
     });
 };
