@@ -38,3 +38,16 @@ Frontend developers can use the documented endpoints and response formats while 
 ## Future Enhancement
 
 Mock responses can be replaced with a real database and business logic without changing the API contract.
+
+## Task 4 Features
+
+* PostgreSQL database
+* Prisma ORM
+* Versioned migrations
+* Normalized database schema
+* ER diagram
+* Primary key and unique constraints
+* Database indexes
+* Real sample data
+* Database design documentation
+

@@ -1,0 +1,6 @@
+Table User {
+  id int [pk, increment]
+  name varchar [not null]
+  email varchar [unique, not null]
+  createdAt timestamp
+}
